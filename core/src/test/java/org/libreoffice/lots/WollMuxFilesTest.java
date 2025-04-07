@@ -22,6 +22,7 @@
  */
 package org.libreoffice.lots;
 
+import java.nio.file.Files;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.BufferedWriter;
@@ -63,7 +64,7 @@ public class WollMuxFilesTest
   @Test
   public void validFileWithServerPara() throws Exception
   {
-    File file = File.createTempFile("wollmuxTest", ".conf");
+    File file = Files.createTempFile("wollmuxTest", ".conf").toFile();
     try (MockServerClient client = new MockServerClient("localhost", port);
 	BufferedWriter writer = new BufferedWriter(new FileWriter(file)))
     {
@@ -85,7 +86,7 @@ public class WollMuxFilesTest
   @Test
   public void validFileWithUserPara() throws Exception
   {
-    File file = File.createTempFile("wollmuxTest", ".conf");
+    File file = Files.createTempFile("wollmuxTest", ".conf").toFile();
     try (MockServerClient client = new MockServerClient("localhost", port);
 	BufferedWriter writer = new BufferedWriter(new FileWriter(file)))
     {
@@ -109,7 +110,7 @@ public class WollMuxFilesTest
   @Test
   public void doNothingWithOutServerPara() throws Exception
   {
-    File file = File.createTempFile("wollmuxTest", ".conf");
+    File file = Files.createTempFile("wollmuxTest", ".conf").toFile();
     try (MockServerClient client = new MockServerClient("localhost", port);
         BufferedWriter writer = new BufferedWriter(new FileWriter(file)))
     {
