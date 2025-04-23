@@ -18,6 +18,7 @@
     <wollmux.test.conf>${project.build.directory}/config/.lots/lots.conf</wollmux.test.conf>
     <office.user.profile>${project.build.directory}/office</office.user.profile>
     <maven.javadoc.failOnWarnings>false</maven.javadoc.failOnWarnings>
+    <versions.java-security-toolkit>1.2.1</versions.java-security-toolkit>
   </properties>
 
   <modules>
@@ -396,6 +397,11 @@
         <artifactId>org.jacoco.core</artifactId>
         <version>0.8.5</version>
         <scope>test</scope>
+      </dependency>
+      <dependency>
+        <groupId>io.github.pixee</groupId>
+        <artifactId>java-security-toolkit</artifactId>
+        <version>${versions.java-security-toolkit}</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
