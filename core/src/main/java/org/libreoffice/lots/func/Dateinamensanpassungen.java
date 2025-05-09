@@ -22,6 +22,8 @@
  */
 package org.libreoffice.lots.func;
 
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -109,7 +111,7 @@ public class Dateinamensanpassungen
       {
         // gets the working directory path from LO
         Object ps = UnoComponent.createComponentWithContext(UnoComponent.CSS_UTIL_PATH_SETTINGS);
-        URL dir = new URL(AnyConverter.toString(UnoProperty.getProperty(ps, UnoProperty.WORK)));
+        URL dir = Urls.create(AnyConverter.toString(UnoProperty.getProperty(ps, UnoProperty.WORK)), Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
         f = new File(dir.getPath(), fileName);
       } catch (MalformedURLException | UnoHelperException e)
       {

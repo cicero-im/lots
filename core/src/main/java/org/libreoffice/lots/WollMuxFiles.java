@@ -22,6 +22,8 @@
  */
 package org.libreoffice.lots;
 
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
@@ -395,7 +397,7 @@ public class WollMuxFiles
    */
   public static URL makeURL(String urlStr) throws MalformedURLException
   {
-    return new URL(WollMuxFiles.getDefaultContext(), ConfigThingy.urlEncode(urlStr));
+    return Urls.create(WollMuxFiles.getDefaultContext(), ConfigThingy.urlEncode(urlStr), Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
   }
 
   /**
@@ -438,7 +440,7 @@ public class WollMuxFiles
         {
           defaultContextURL = file.toURI().toURL();
         }
-        defaultContextURL = new URL(defaultContextURL, urlVerzStr);
+        defaultContextURL = Urls.create(defaultContextURL, urlVerzStr, Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
       } catch (MalformedURLException e)
       {
         LOGGER.error("", e);
@@ -615,7 +617,7 @@ public class WollMuxFiles
     {
       XStringSubstitution subst = UNO
           .XStringSubstitution(UnoComponent.createComponentWithContext(UnoComponent.CSS_UTIL_PATH_SUBSTITUTION));
-      String jConfPath = new URL(subst.substituteVariables("$(user)/config", true)).toURI()
+      String jConfPath = Urls.create(subst.substituteVariables("$(user)/config", true), Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS).toURI()
           .getPath();
       File[] jConfFiles = new File(jConfPath).listFiles();
       Pattern p = Pattern.compile("^javasettings_.*\\.xml$", Pattern.CASE_INSENSITIVE);

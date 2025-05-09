@@ -22,6 +22,8 @@
  */
 package org.libreoffice.lots.event.handlers;
 
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -131,7 +133,7 @@ public class OnSaveAs extends WollMuxEvent
     try
     {
       Object ps = UnoComponent.createComponentWithContext(UnoComponent.CSS_UTIL_PATH_SETTINGS);
-      URL dir = new URL(AnyConverter.toString(Utils.getProperty(ps, UnoProperty.WORK)));
+      URL dir = Urls.create(AnyConverter.toString(Utils.getProperty(ps, UnoProperty.WORK)), Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
       return new File(dir.getPath(), filename);
     } catch (com.sun.star.lang.IllegalArgumentException
         | MalformedURLException e)
