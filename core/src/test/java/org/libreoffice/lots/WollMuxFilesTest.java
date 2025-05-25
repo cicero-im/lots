@@ -22,6 +22,7 @@
  */
 package org.libreoffice.lots;
 
+import java.nio.file.Files;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.BufferedWriter;
@@ -65,7 +66,7 @@ public class WollMuxFilesTest
   {
     File file = File.createTempFile("wollmuxTest", ".conf");
     try (MockServerClient client = new MockServerClient("localhost", port);
-	BufferedWriter writer = new BufferedWriter(new FileWriter(file)))
+	BufferedWriter writer = Files.newBufferedWriter(file.toPath()))
     {
       writer.write(String.format("CONF_SERVER \"http://localhost:%d/\"", port));
       writer.flush();
@@ -87,7 +88,7 @@ public class WollMuxFilesTest
   {
     File file = File.createTempFile("wollmuxTest", ".conf");
     try (MockServerClient client = new MockServerClient("localhost", port);
-	BufferedWriter writer = new BufferedWriter(new FileWriter(file)))
+	BufferedWriter writer = Files.newBufferedWriter(file.toPath()))
     {
       writer.write(String.format("CONF_SERVER \"http://localhost:%d/\"", port));
       writer.newLine();
@@ -111,7 +112,7 @@ public class WollMuxFilesTest
   {
     File file = File.createTempFile("wollmuxTest", ".conf");
     try (MockServerClient client = new MockServerClient("localhost", port);
-        BufferedWriter writer = new BufferedWriter(new FileWriter(file)))
+        BufferedWriter writer = Files.newBufferedWriter(file.toPath()))
     {
       writer.write("DEFAULT_CONTEXT \"default_server\"");
       writer.flush();
