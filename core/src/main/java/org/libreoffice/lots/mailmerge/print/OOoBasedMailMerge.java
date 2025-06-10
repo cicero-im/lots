@@ -27,6 +27,7 @@ import java.io.FileOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -144,7 +145,7 @@ public class OOoBasedMailMerge implements AutoCloseable
   private String dbName;
   private short type;
 
-  private Random random = new Random();
+  private Random random = new SecureRandom();
 
   /**
    * Create a mail merge based on LibreOffice.

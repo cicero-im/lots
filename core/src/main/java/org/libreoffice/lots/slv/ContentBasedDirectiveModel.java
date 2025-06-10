@@ -22,6 +22,7 @@
  */
 package org.libreoffice.lots.slv;
 
+import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -87,7 +88,7 @@ public class ContentBasedDirectiveModel
 
   private static final Map<HashableComponent, ContentBasedDirectiveModel> models = new HashMap<>();
 
-  private Random random = new Random();
+  private Random random = new SecureRandom();
 
   /**
    * Creates a model for the given controller if it doesn't exist. Otherwise

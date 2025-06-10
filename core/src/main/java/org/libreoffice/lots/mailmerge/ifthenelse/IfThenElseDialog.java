@@ -22,6 +22,7 @@
  */
 package org.libreoffice.lots.mailmerge.ifthenelse;
 
+import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -95,7 +96,7 @@ public class IfThenElseDialog
   private static final String IMAGE_LOCATION = PackageInformationProvider.get(UNO.defaultContext)
       .getPackageLocation(Utils.getWollMuxProperties().getProperty("extension.id")) + "/image/";
 
-  private static final Random rand = new Random();
+  private static final Random rand = new SecureRandom();
 
   private final List<String> randomImages = new ArrayList<>();
 
