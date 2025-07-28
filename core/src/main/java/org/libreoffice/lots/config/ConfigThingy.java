@@ -22,6 +22,7 @@
  */
 package org.libreoffice.lots.config;
 
+import io.github.pixee.security.BoundedLineReader;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -1565,7 +1566,7 @@ public class ConfigThingy implements Iterable<ConfigThingy>
 
     int lineNo = 0;
     Pattern whitespace = Pattern.compile("^(\\p{Space}|\\u00A0|,|;|\\uFEFF)+");
-    while (null != (line = in.readLine()))
+    while (null != (line = BoundedLineReader.readLine(in, 5_000_000)))
     {
       ++lineNo;
       int pos = 0;

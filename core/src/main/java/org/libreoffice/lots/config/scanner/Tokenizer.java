@@ -22,6 +22,7 @@
  */
 package org.libreoffice.lots.config.scanner;
 
+import io.github.pixee.security.BoundedLineReader;
 import java.io.BufferedReader;
 import java.io.Closeable;
 import java.io.FileNotFoundException;
@@ -79,7 +80,7 @@ public class Tokenizer implements Iterator<Token>, Closeable
       {
         reader.reset();
       }
-      line = reader.readLine();
+      line = BoundedLineReader.readLine(reader, 5_000_000);
     } catch (final FileNotFoundException e)
     {
       throw new ScannerException(e);
@@ -110,7 +111,7 @@ public class Tokenizer implements Iterator<Token>, Closeable
       {
         reader.reset();
       }
-      line = reader.readLine();
+      line = BoundedLineReader.readLine(reader, 5_000_000);
       this.filename = new URL("file:.");
     } catch (final FileNotFoundException e)
     {
@@ -152,7 +153,7 @@ public class Tokenizer implements Iterator<Token>, Closeable
     {
       try
       {
-        line = reader.readLine();
+        line = BoundedLineReader.readLine(reader, 5_000_000);
         if (line == null)
         {
           return new Token("", TokenType.END_FILE);
