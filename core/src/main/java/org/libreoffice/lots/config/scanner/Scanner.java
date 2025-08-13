@@ -22,6 +22,8 @@
  */
 package org.libreoffice.lots.config.scanner;
 
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 import java.io.Closeable;
 import java.io.IOException;
 import java.io.InputStream;
@@ -117,8 +119,7 @@ public class Scanner implements Iterator<Token>, Closeable
     {
       try
       {
-        stack.push(new Tokenizer(new URL(stack.peek().getFilename(),
-            PathProcessor.processInclude(token.getContent()))));
+        stack.push(new Tokenizer(Urls.create(stack.peek().getFilename(), PathProcessor.processInclude(token.getContent()), Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS)));
       } catch (final IOException e)
       {
         LOGGER.error("Could not open file for token {}.", token.getContent(), e);

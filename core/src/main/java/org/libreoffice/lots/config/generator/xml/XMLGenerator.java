@@ -22,6 +22,8 @@
  */
 package org.libreoffice.lots.config.generator.xml;
 
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
@@ -325,7 +327,7 @@ public class XMLGenerator
       element.setTextContent(token.getContent());
       files.peek().appendChild(element);
     }
-    URL context = new URL("file:" + files.peek().getAttribute(FILE_NAME));
+    URL context = Urls.create("file:" + files.peek().getAttribute(FILE_NAME), Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
     String newFile = PathProcessor.processInclude(token.getContent());
     Path path = Paths.get(newFile);
     element = document.createElement(XMLTags.FILE.getName());
@@ -334,16 +336,16 @@ public class XMLGenerator
     {
       if(path.toFile().exists())
       {
-        element.setAttribute(FILE_NAME, new URL(context, "/" + newFile).getPath());
+        element.setAttribute(FILE_NAME, Urls.create(context, "/" + newFile, Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS).getPath());
       }
       else
       {
-        element.setAttribute(FILE_NAME, new URL(context, newFile).getPath());
+        element.setAttribute(FILE_NAME, Urls.create(context, newFile, Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS).getPath());
       }
     }
     else
     {
-      element.setAttribute(FILE_NAME, new URL(context, newFile).getPath());
+      element.setAttribute(FILE_NAME, Urls.create(context, newFile, Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS).getPath());
     }
     config.appendChild(element);
     files.push(element);
