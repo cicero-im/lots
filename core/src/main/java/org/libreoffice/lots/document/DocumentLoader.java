@@ -22,6 +22,8 @@
  */
 package org.libreoffice.lots.document;
 
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -91,7 +93,7 @@ public class DocumentLoader
   private ByteBuffer downloadDocument(String url)
   {
     byte[] buf = null;
-    try (InputStream in = new URL(url).openStream())
+    try (InputStream in = Urls.create(url, Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS).openStream())
     {
       buf = IOUtils.toByteArray(in);
     } catch (IOException e)

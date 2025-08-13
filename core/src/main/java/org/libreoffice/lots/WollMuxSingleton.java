@@ -22,6 +22,8 @@
  */
 package org.libreoffice.lots;
 
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 import java.io.IOException;
 import java.net.URL;
 import java.util.Iterator;
@@ -314,7 +316,7 @@ public class WollMuxSingleton
       String parsedUrl;
       try
       {
-        URL url = new URL(context, ConfigThingy.urlEncode(urlStr));
+        URL url = Urls.create(context, ConfigThingy.urlEncode(urlStr), Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
         parsedUrl = UNO.getParsedUNOUrl(url.toExternalForm()).Complete;
       } catch (Exception x)
       {

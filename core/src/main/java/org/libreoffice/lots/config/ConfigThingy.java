@@ -22,6 +22,8 @@
  */
 package org.libreoffice.lots.config;
 
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -267,7 +269,7 @@ public class ConfigThingy implements Iterable<ConfigThingy>
             {
               try
               {
-                URL includeURL = new URL(url, urlEncode(token2.contentString()));
+                URL includeURL = Urls.create(url, urlEncode(token2.contentString()), Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS);
                 stack.peek().childrenFromUrl(includeURL,
                   new InputStreamReader(includeURL.openStream(), CHARSET));
               }

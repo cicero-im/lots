@@ -22,6 +22,8 @@
  */
 package org.libreoffice.lots.mailmerge.sidebar;
 
+import io.github.pixee.security.HostValidator;
+import io.github.pixee.security.Urls;
 import java.awt.event.ActionListener;
 import java.net.MalformedURLException;
 import java.net.URISyntaxException;
@@ -781,7 +783,7 @@ public class MailMergeController implements PreviewModelListener, DatasourceMode
     String model = "";
     try
     {
-      String[] splittedURL = Paths.get(new URL(url).toURI()).toFile().getName().split("\\.");
+      String[] splittedURL = Paths.get(Urls.create(url, Urls.HTTP_PROTOCOLS, HostValidator.DENY_COMMON_INFRASTRUCTURE_TARGETS).toURI()).toFile().getName().split("\\.");
       model = splittedURL[splittedURL.length - 2];
     } catch (MalformedURLException | URISyntaxException e)
     {
